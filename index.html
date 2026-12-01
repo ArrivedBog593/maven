@@ -77,7 +77,8 @@
     maven { url = "https://arrivedbog593.github.io/maven" }
 }</pre>
   <p>Then depend on the artifact for your loader. A version names the Minecraft version it is for
-    too: <code>1.0.0+mc1.21.1</code>. A multiloader mod compiles its shared code against
+    too: <code>1.0.0+mc1.21.1</code>. A mod for one loader only needs just that loader's
+    artifact, which carries the whole API. A multiloader mod compiles its shared code against
     <code>-common</code>, and each loader against its own artifact.</p>
 
   <h2>Mods</h2>
