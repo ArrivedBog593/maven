@@ -1,0 +1,127 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.github.arrivedbog593",
+    "module": "economycore-fabric",
+    "version": "1.0.0+mc1.21.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "io.github.mcgradleconventions.loader": "fabric",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "economycore-fabric-1.0.0+mc1.21.1.jar",
+          "url": "economycore-fabric-1.0.0+mc1.21.1.jar",
+          "size": 3634258,
+          "sha512": "7b894c0480062954d1bef74d83bae27ebccaf8c7109484f566ceede9a5da1a212180b9a568c70c19bfdb31ac9066da0b77e5db5f56247a4e1e6e5f9af317ff63",
+          "sha256": "dd6179f521c16d557e830c747907da998c6d0b35b1cddfd13d6990c7e84992d6",
+          "sha1": "6776afcdad97dfe06aadb839226acbb4cec60bec",
+          "md5": "fab57855c5860ef4051dc9be3c38ea0a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "io.github.mcgradleconventions.loader": "fabric",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.fabricmc",
+          "module": "fabric-loader",
+          "version": {
+            "requires": "0.20.1"
+          }
+        },
+        {
+          "group": "net.fabricmc.fabric-api",
+          "module": "fabric-api",
+          "version": {
+            "requires": "0.116.18+1.21.1"
+          }
+        },
+        {
+          "group": "fuzs.forgeconfigapiport",
+          "module": "forgeconfigapiport-fabric",
+          "version": {
+            "requires": "21.1.6"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "economycore-fabric-1.0.0+mc1.21.1.jar",
+          "url": "economycore-fabric-1.0.0+mc1.21.1.jar",
+          "size": 3634258,
+          "sha512": "7b894c0480062954d1bef74d83bae27ebccaf8c7109484f566ceede9a5da1a212180b9a568c70c19bfdb31ac9066da0b77e5db5f56247a4e1e6e5f9af317ff63",
+          "sha256": "dd6179f521c16d557e830c747907da998c6d0b35b1cddfd13d6990c7e84992d6",
+          "sha1": "6776afcdad97dfe06aadb839226acbb4cec60bec",
+          "md5": "fab57855c5860ef4051dc9be3c38ea0a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "io.github.mcgradleconventions.loader": "fabric",
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "economycore-fabric-1.0.0+mc1.21.1-sources.jar",
+          "url": "economycore-fabric-1.0.0+mc1.21.1-sources.jar",
+          "size": 386806,
+          "sha512": "b11005dbdea9f058212a3c0d5a0700addd609bc54a53d5ddd8085b74d9fdc0225e6fe5f479ae676666f059b803f405c071611da83c0819cbfeb54786079c5d6f",
+          "sha256": "8040201de9fcceea1b756cf81aa0dc03cb8369bd00a1d921397fdd9dee684e76",
+          "sha1": "521b228e745fe0ef4d5401ff09b719df0c50fc92",
+          "md5": "5dc8b47b0cac242108c2d4774c56936e"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "io.github.mcgradleconventions.loader": "fabric",
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "economycore-fabric-1.0.0+mc1.21.1-javadoc.jar",
+          "url": "economycore-fabric-1.0.0+mc1.21.1-javadoc.jar",
+          "size": 850907,
+          "sha512": "3277b58a3fbd72546fbb359383f426b28d232887c63c8a451850e62d34fa92f47afeb013ed99f7beeb4edd7d2787f5718420032ddbbe78980183a0c988d4f55e",
+          "sha256": "c150058131b0c2d1d8f45b6db17a4b45ad24cfd4f6eae401cd7aeddd00140478",
+          "sha1": "ccff1d07b2beae044f7ed24f5d747df8ebce6812",
+          "md5": "248c6af13d9ed8cea9d60b494805f57f"
+        }
+      ]
+    }
+  ]
+}

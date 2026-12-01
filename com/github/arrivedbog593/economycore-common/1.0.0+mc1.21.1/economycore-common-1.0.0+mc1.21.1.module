@@ -1,0 +1,104 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.github.arrivedbog593",
+    "module": "economycore-common",
+    "version": "1.0.0+mc1.21.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "io.github.mcgradleconventions.loader": "common",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "economycore-common-1.0.0+mc1.21.1.jar",
+          "url": "economycore-common-1.0.0+mc1.21.1.jar",
+          "size": 557611,
+          "sha512": "e1f9175fdcb82e9bb5b31bc27ac09f49e305f0559da1d7c5e390314b78d15472260a3d92cdf695ad7994bcbe4f8354f1763a5853bb1773b482091b9d2d693547",
+          "sha256": "81d2e5a3398e9f36ef39ecbd90884ac3855593120cf8645c61efafee63212cf3",
+          "sha1": "b33530409a936ceb707e5055123d7dedba4d17f5",
+          "md5": "fa287af0bf7f292ef709964c8606445c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "io.github.mcgradleconventions.loader": "common",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "economycore-common-1.0.0+mc1.21.1.jar",
+          "url": "economycore-common-1.0.0+mc1.21.1.jar",
+          "size": 557611,
+          "sha512": "e1f9175fdcb82e9bb5b31bc27ac09f49e305f0559da1d7c5e390314b78d15472260a3d92cdf695ad7994bcbe4f8354f1763a5853bb1773b482091b9d2d693547",
+          "sha256": "81d2e5a3398e9f36ef39ecbd90884ac3855593120cf8645c61efafee63212cf3",
+          "sha1": "b33530409a936ceb707e5055123d7dedba4d17f5",
+          "md5": "fa287af0bf7f292ef709964c8606445c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "io.github.mcgradleconventions.loader": "common",
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "economycore-common-1.0.0+mc1.21.1-sources.jar",
+          "url": "economycore-common-1.0.0+mc1.21.1-sources.jar",
+          "size": 375918,
+          "sha512": "dbd46d957b1b3502a47db35a967688ea220e6162e50561409f89360c66eef5e03bb7d76e15f453110bff7b0a0a2c01229b939d60481f1863c0ab291f1018fc6a",
+          "sha256": "52706b3c15a296274b75fa033dd56229f0990a206cb8156c5665105d448a685d",
+          "sha1": "0ff3a95a262dc92197ab461a9509a94f491da734",
+          "md5": "ab228be7131104edabc7ee108e42d03f"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "io.github.mcgradleconventions.loader": "common",
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "economycore-common-1.0.0+mc1.21.1-javadoc.jar",
+          "url": "economycore-common-1.0.0+mc1.21.1-javadoc.jar",
+          "size": 835086,
+          "sha512": "ecfe31b63734ec91b6f2eaefb7ac2d1daf402c65d1b72f3e34cc1cbeff203652f8a62ca4ed908056bfabd1c2497adc8cbfb6d2c9782f01aa6b3339bb8c4d4e4d",
+          "sha256": "749167ad2a6abe171868a3afcc52c9d59444b57f280af0333b2e79ea0a00b8ac",
+          "sha1": "63d85f07634be30c4488a4cc494385cd95900ac7",
+          "md5": "44668adb9ed9649785f16538d4bd0c84"
+        }
+      ]
+    }
+  ]
+}
