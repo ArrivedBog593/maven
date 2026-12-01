@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArrivedBog593's Maven</title>
+<meta name="description" content="Maven repository for ArrivedBog593's Minecraft mods.">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1d2127;
+    --muted: #5b6370;
+    --border: #dde1e6;
+    --code-bg: #eef1f4;
+    --accent: #2f6fd6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171b;
+      --card: #1c2026;
+      --text: #e4e7eb;
+      --muted: #9aa3ad;
+      --border: #2c323a;
+      --code-bg: #242a31;
+      --accent: #7aa7f0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 12px; }
+  h3 { font-size: 1.05rem; margin: 0; }
+  p { margin: 8px 0; }
+  .lead { color: var(--muted); margin-bottom: 0; }
+  a { color: var(--accent); }
+  pre, code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.9rem; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 8px 0;
+    overflow-x: auto;
+  }
+  .mod {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .mod header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .links { font-size: 0.9rem; }
+  .versions { color: var(--muted); font-size: 0.9rem; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ArrivedBog593's Maven</h1>
+  <p class="lead">Maven repository for ArrivedBog593's Minecraft mods, for mods that build on them.</p>
+
+  <h2>Using it</h2>
+  <p>Add the repository to your <code>build.gradle</code>:</p>
+  <pre>repositories {
+    maven { url = "https://arrivedbog593.github.io/maven" }
+}</pre>
+  <p>Then depend on the artifact for your loader. A version names the Minecraft version it is for
+    too: <code>1.0.0+mc1.21.1</code>. A multiloader mod compiles its shared code against
+    <code>-common</code>, and each loader against its own artifact.</p>
+
+  <h2>Mods</h2>
+  <div id="mods">
+    <section class="mod">
+      <header>
+        <h3>Economy Core</h3>
+        <span class="links">
+          <a href="https://github.com/ArrivedBog593/EconomyCore">Source</a> ·
+          <a href="https://www.curseforge.com/projects/1775541">CurseForge</a>
+        </span>
+      </header>
+      <pre>dependencies {
+    // NeoForge
+    implementation "com.github.arrivedbog593:economycore-neoforge:&lt;version&gt;"
+    // Fabric (Loom)
+    modImplementation "com.github.arrivedbog593:economycore-fabric:&lt;version&gt;"
+    // A multiloader mod's common/
+    compileOnly "com.github.arrivedbog593:economycore-common:&lt;version&gt;"
+}</pre>
+    </section>
+  </div>
+
+  <footer>
+    The files live in <a href="https://github.com/ArrivedBog593/maven">ArrivedBog593/maven</a>,
+    published there by each mod's release workflow.
+  </footer>
+</main>
+
+<script>
+  // Each mod and its artifacts, newest version filled in from the repository's
+  // own maven-metadata.xml. Without JavaScript, or if a file cannot be read,
+  // the page keeps the <version> placeholder above.
+  const GROUP = "com/github/arrivedbog593";
+  const MODS = [
+    {
+      name: "Economy Core",
+      source: "https://github.com/ArrivedBog593/EconomyCore",
+      curseforge: "https://www.curseforge.com/projects/1775541",
+      artifacts: [
+        ["NeoForge", "implementation", "economycore-neoforge"],
+        ["Fabric (Loom)", "modImplementation", "economycore-fabric"],
+        ["A multiloader mod's common/", "compileOnly", "economycore-common"],
+      ],
+    },
+  ];
+
+  async function versionsOf(artifact) {
+    const response = await fetch(`${GROUP}/${artifact}/maven-metadata.xml`, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`${artifact}: ${response.status}`);
+    const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
+    const versions = [...xml.querySelectorAll("versioning > versions > version")].map(v => v.textContent);
+    const release = xml.querySelector("versioning > release")?.textContent || versions[versions.length - 1];
+    return { release, versions };
+  }
+
+  function section(mod, found) {
+    const el = document.createElement("section");
+    el.className = "mod";
+
+    const header = document.createElement("header");
+    const title = document.createElement("h3");
+    title.textContent = mod.name;
+    const links = document.createElement("span");
+    links.className = "links";
+    links.innerHTML = `<a href="${mod.source}">Source</a> · <a href="${mod.curseforge}">CurseForge</a>`;
+    header.append(title, links);
+
+    const pre = document.createElement("pre");
+    const lines = mod.artifacts.map(([label, configuration, artifact]) =>
+      `    // ${label}\n    ${configuration} "com.github.arrivedbog593:${artifact}:${found[artifact]?.release || "<version>"}"`);
+    pre.textContent = `dependencies {\n${lines.join("\n")}\n}`;
+
+    el.append(header, pre);
+
+    const all = [...new Set(mod.artifacts.flatMap(([, , artifact]) => found[artifact]?.versions || []))];
+    if (all.length) {
+      const versions = document.createElement("p");
+      versions.className = "versions";
+      versions.textContent = `Versions: ${all.reverse().join(", ")}`;
+      el.append(versions);
+    }
+    return el;
+  }
+
+  (async () => {
+    const sections = [];
+    for (const mod of MODS) {
+      const found = {};
+      await Promise.all(mod.artifacts.map(async ([, , artifact]) => {
+        try { found[artifact] = await versionsOf(artifact); } catch (e) { /* keep the placeholder */ }
+      }));
+      sections.push(section(mod, found));
+    }
+    document.getElementById("mods").replaceChildren(...sections);
+  })();
+</script>
+</body>
+</html>
